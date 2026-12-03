@@ -1,5 +1,9 @@
 # autonomous-threat-hunting
 
+<p align="center">
+  <img src="assets/banner.webp" alt="A robot scanning a network of hosts with a radar sweep" width="100%">
+</p>
+
 Prompts, specs and schemas for a threat hunting agent that proposes its own
 hunts, runs them, and tells you honestly what each one tested.
 
