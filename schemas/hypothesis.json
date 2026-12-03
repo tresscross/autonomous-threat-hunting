@@ -1,0 +1,86 @@
+{
+  "name": "submit_hypotheses",
+  "description": "Submit hunt proposals. Call exactly once. An empty list is a valid answer.",
+  "input_schema": {
+    "type": "object",
+    "required": ["hypotheses", "notes"],
+    "properties": {
+      "notes": {
+        "type": "string",
+        "description": "One or two sentences on what was considered and passed over, or why nothing was proposed."
+      },
+      "hypotheses": {
+        "type": "array",
+        "maxItems": 5,
+        "items": {
+          "type": "object",
+          "required": [
+            "title",
+            "hypothesis",
+            "rationale",
+            "technique",
+            "log_sources",
+            "discriminator",
+            "origin",
+            "origin_ref"
+          ],
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 140,
+              "description": "The behaviour and where, under 90 characters."
+            },
+            "hypothesis": {
+              "type": "string",
+              "description": "One falsifiable sentence."
+            },
+            "rationale": {
+              "type": "string",
+              "description": "Two or three sentences on why now, grounded in the intel or prior hunt drawn on."
+            },
+            "technique": {
+              "type": "string",
+              "pattern": "^T\\d{4}(\\.\\d{3})?$"
+            },
+            "tactic": {"type": "string"},
+            "log_sources": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"type": "string", "enum": ["REPLACE_WITH_YOUR_LOG_SOURCE_NAMES"]},
+              "description": "Only telemetry that would record the behaviour."
+            },
+            "lookback_days": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 90,
+              "description": "30 for endpoint and network, 90 for identity, cloud control plane and SaaS audit."
+            },
+            "discriminator": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The field condition that separates the malicious case from routine activity in the same telemetry. Required: the hunt's positive control is the query with this removed."
+            },
+            "expected_observable": {
+              "type": "string",
+              "description": "What a hit would look like in the logs."
+            },
+            "origin": {
+              "type": "string",
+              "enum": ["ti_article", "prior_hunt", "coverage_gap"]
+            },
+            "origin_ref": {
+              "type": "string",
+              "description": "The article id or hunt id drawn on, exactly as given; the technique id for a coverage gap."
+            },
+            "priority": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5,
+              "description": "1 is hunt first."
+            }
+          }
+        }
+      }
+    }
+  }
+}

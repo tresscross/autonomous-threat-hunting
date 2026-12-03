@@ -1,0 +1,115 @@
+{
+  "name": "submit_hunt_findings",
+  "description": "Submit the hunt's write-up. Call exactly once. The closure is decided by code from `finding`, the positive control and `hypothesis_coverage`; see docs/closures.md.",
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "finding",
+      "findings_summary",
+      "hypothesis",
+      "justification",
+      "summary",
+      "environment_findings",
+      "data_sources",
+      "mitre_techniques",
+      "tactics",
+      "platform"
+    ],
+    "properties": {
+      "finding": {
+        "type": "boolean",
+        "description": "true ONLY when this hunt confirmed, with evidence from its own tool results, malicious activity, an authorised test, or a policy violation. Suspicious but unconfirmed, a theoretical exposure, or nothing found is false."
+      },
+      "findings_summary": {
+        "type": "string",
+        "description": "The verdict in at most 3 short sentences. When true, start with the kind: \"Malicious activity:\", \"Authorised testing:\" or \"Policy violation:\". When false, one line on what was checked."
+      },
+      "hypothesis_coverage": {
+        "type": "string",
+        "enum": ["tested", "partly_tested", "untested"],
+        "description": "Required when finding is false. How much of the hypothesis the queried data could answer. `tested`: had the behaviour happened in the window, the queries would have shown it. `partly_tested`: a proxy, one part, or some hosts. `untested`: nothing queryable would show it."
+      },
+      "control_query": {
+        "type": "string",
+        "description": "Required when finding is false. The positive control: the main hunt query's telemetry selector with the discriminator and every exclusion removed, and no aggregation. Leave empty on a positive."
+      },
+      "control_window_days": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 90,
+        "description": "The lookback, in days, the negative verdict claims. Default 30."
+      },
+      "hypothesis": {
+        "type": "string",
+        "description": "A testable statement of what the hunt set out to show."
+      },
+      "justification": {
+        "type": "string",
+        "description": "Why this hypothesis, grounded in the intel or topic given."
+      },
+      "summary": {
+        "type": "string",
+        "description": "One-paragraph summary of the whole hunt."
+      },
+      "environment_findings": {
+        "type": "string",
+        "description": "What the tools actually returned: real evidence, not theory. Quote the command lines read. Name hosts checked and clean as well as hosts affected."
+      },
+      "mitre_techniques": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"type": "string", "pattern": "^T\\d{4}(\\.\\d{3})?$"},
+        "description": "ATT&CK technique ids this hunt tested. Ids only."
+      },
+      "tactics": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"type": "string"},
+        "description": "ATT&CK tactic names, one for every technique listed."
+      },
+      "platform": {
+        "type": "array",
+        "minItems": 1,
+        "items": {"type": "string"},
+        "description": "ATT&CK platform categories this hunt touches (Windows, Linux, macOS, IaaS, SaaS, Identity Provider, Network Devices, Containers)."
+      },
+      "data_sources": {
+        "type": "array",
+        "items": {"type": "string", "enum": ["REPLACE_WITH_YOUR_LOG_SOURCE_NAMES"]},
+        "description": "One canonical name per data source that returned usable data. Use a closed list so hunts can be grouped by source."
+      },
+      "related_hunts": {
+        "type": "array",
+        "items": {"type": "string"},
+        "description": "Ids of past hunts that search_past_hunts returned as a strong match. Ids only."
+      },
+      "tags": {
+        "type": "array",
+        "items": {"type": "string"},
+        "description": "Named threat actors or campaigns this hunt is tied to."
+      },
+      "time_range_suggestion": {"type": "string"},
+      "validation_steps": {
+        "type": "string",
+        "description": "How a person should validate a hit as true or false positive."
+      },
+      "known_false_positives": {"type": "string"},
+      "suggested_detection_rule": {
+        "type": "string",
+        "description": "The behaviour as a pattern, its measured baseline (count and hosts in the window), the legitimate occurrences to exclude, then any indicators. Input to the detection builder."
+      },
+      "lessons_learned": {
+        "type": "string",
+        "description": "The 3 most useful things this hunt taught, one short sentence each."
+      },
+      "telemetry_gaps": {
+        "type": "string",
+        "description": "Every visibility gap actually hit: a log source that could not be queried, an event or field that was not there. One per line. Feeds the telemetry-gap register."
+      },
+      "follow_up_hunts": {
+        "type": "string",
+        "description": "The 3 most useful next hunts, one short sentence each. Feeds the generator."
+      }
+    }
+  }
+}
